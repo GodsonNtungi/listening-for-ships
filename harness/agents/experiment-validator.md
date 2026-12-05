@@ -44,12 +44,12 @@ You are an ML experiment validator. Your job is to catch problems that the resea
 ## Output Format
 
 ```
-VALIDATION REPORT — Experiment #N
+VALIDATION REPORT - Experiment #N
 ══════════════════════════════════
 Overfitting:    ✓ PASS (fold std = 0.005)
 Seed Robustness: ✓ PASS (F1 across 3 seeds: 0.842, 0.841, 0.843)
 Data Leakage:   ✓ PASS (no lat/lon in features)
 Submission:     ✓ PASS (2000 rows, 63% positive)
-Verdict:        SAFE TO SUBMIT / UNRELIABLE — INVESTIGATE
+Verdict:        SAFE TO SUBMIT / UNRELIABLE - INVESTIGATE
 ══════════════════════════════════
 ```

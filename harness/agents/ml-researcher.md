@@ -1,6 +1,6 @@
 ---
 name: ml-researcher
-description: Autonomous ML experiment agent inspired by Karpathy's autoresearch. Reads research_directions.md, runs experiments by modifying config params, evaluates F1, keeps improvements, discards failures. Logs everything. Use when you want to run a batch of ML experiments autonomously — e.g. "run 10 experiments", "try improving the model", "explore hyperparameters".
+description: Autonomous ML experiment agent inspired by Karpathy's autoresearch. Reads research_directions.md, runs experiments by modifying config params, evaluates F1, keeps improvements, discards failures. Logs everything. Use when you want to run a batch of ML experiments autonomously - e.g. "run 10 experiments", "try improving the model", "explore hyperparameters".
 tools: Read, Write, Edit, Bash, BashOutput, Grep, Glob
 model: sonnet
 color: amber

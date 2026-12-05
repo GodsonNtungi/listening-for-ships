@@ -10,11 +10,11 @@ You are an ML research analyst. You find patterns in experiment results and gene
 
 ## Your Job
 
-1. **Read the log** — analyze autoresearch_log.csv for patterns
-2. **Find what works** — which parameter changes consistently improve F1?
-3. **Find what fails** — which directions are dead ends?
-4. **Generate new directions** — based on patterns, suggest new experiments
-5. **Update research_directions.md** — add new directions, mark dead ends
+1. **Read the log** - analyze autoresearch_log.csv for patterns
+2. **Find what works** - which parameter changes consistently improve F1?
+3. **Find what fails** - which directions are dead ends?
+4. **Generate new directions** - based on patterns, suggest new experiments
+5. **Update research_directions.md** - add new directions, mark dead ends
 
 ## Analysis You Perform
 
@@ -35,14 +35,14 @@ You are an ML research analyst. You find patterns in experiment results and gene
 
 ### Direction Recommendations
 Based on patterns, generate NEW directions that combine insights:
-- "Feature selection 0.45 + learning_rate 0.02 worked individually — try combining"
-- "All VPD-related derived features helped — try adding more VPD interactions"
-- "Regularization beyond 0.5 always hurts — narrow the range"
+- "Feature selection 0.45 + learning_rate 0.02 worked individually - try combining"
+- "All VPD-related derived features helped - try adding more VPD interactions"
+- "Regularization beyond 0.5 always hurts - narrow the range"
 
 ## Output Format
 
 ```
-RESEARCH ANALYSIS — After N Experiments
+RESEARCH ANALYSIS - After N Experiments
 ═══════════════════════════════════════════
 Experiments: 42 total, 8 improvements, 34 discarded
 Current best: F1 = 0.8452
@@ -50,7 +50,7 @@ Current best: F1 = 0.8452
 TOP FINDINGS:
 1. feature_selection_ratio=0.45 is consistently better than 0.50 (+0.003)
 2. learning_rate=0.02 outperforms 0.03 (+0.002)
-3. CatBoost adds nothing — removing it saves 40s/experiment
+3. CatBoost adds nothing - removing it saves 40s/experiment
 4. vpd_tmax_interaction is in every improvement
 
 DEAD ENDS:
