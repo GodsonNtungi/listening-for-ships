@@ -83,3 +83,7 @@ Run everything from the repo root. `data/`, `models/` and `submissions/` are cre
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The competition data is not included and is not covered by this licence.
+
+## How it was built
+
+The experiments were run as an agent loop with a local grader, a memory watchdog and a submission gate. See [harness/](harness/README.md) for the scripts, every leaderboard submission with the grader's prediction, and the full research log.

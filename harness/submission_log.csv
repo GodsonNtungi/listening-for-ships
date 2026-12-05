@@ -1,0 +1,20 @@
+date,file,what changed,public score
+2026-10-19,lgb_v1.csv,"lgb_v1: LightGBM, SA backgrounds + VTUAD v1.3.2 mixes, relative features, CV 0.875",0.68364904
+2026-10-19,lgb_v3_faint.csv,"lgb_v3_faint: as v1, share prior ratio U(-30,5) dB",0.700346054
+2026-10-19,lgb_v5_clean.csv,"lgb_v5_clean: v3 prior, backgrounds without recorder blips",0.690921062
+2026-10-19,nmf_v1.csv,"nmf_v1: fixed-shape IS-NMF split, 16 VTUAD ship + 32 SA sea shapes, share = Wiener energy fraction",0.766186578
+2026-10-19,nmf_v2_pruned_curve.csv,"nmf_v2_pruned_curve: ship16 + sea39 (ship-like sea shapes pruned), isotonic curve from synthetic mixes",0.746112361
+2026-10-24,nmf_v2_pruned.csv,"nmf_v2_pruned: ship16 + sea39 (ship-like sea shapes pruned), raw split, no curve",0.699255788
+2026-10-24,nmf_v1_floorcap.csv,"nmf_v1_floorcap: nmf_v1 capped by quiet-floor excess (3rd quietest minute per band, >3x floor)",0.774844657
+2026-10-25,nmf_v1_steady_floorcap.csv,"nmf_v1_steady_floorcap: v1 shapes, steady ship activity moved to sea, quiet-floor cap (local scorer predicted 0.7866)",0.777554454
+2026-10-25,lgb_v8_region.csv,lgb_v8_region: trees on recipe-randomised mixes + NMF/floor features (local scorer predicted 0.8555),0.7858947
+2026-10-26,lgb_v8_broad.csv,lgb_v8_broad: trees on broad recipe-randomised mixes + NMF/floor features (local scorer v3 predicted 0.7997),0.810878158
+2026-10-26,lgb_v8_noenv.csv,lgb_v8_noenv: broad v8 without fade envelope (local scorer v3 predicted 0.8006),0.804370755
+2026-10-27,blend_net_v8.csv,blend_net_v8: 50/50 conv net on raw grid + lgb_v8_broad (local scorer v3 predicted 0.8047),0.809438424
+2026-11-06,lgb_v8_minute.csv,lgb_v8_minute: v8 broad trees trained on per-minute averaged share,0.782379031
+2026-11-06,lgb_v8_cell.csv,lgb_v8_cell: v8 broad trees trained on per-cell averaged share,0.782856104
+2026-11-07,lgb_v8_ctrlnat.csv,lgb_v8_ctrlnat: v8 broad trees + uncounted VTUAD sea-only control clips in training (held-out control exam 0.880),0.802923225
+2026-11-07,lgb_v8_ctrl.csv,"lgb_v8_ctrl: v8 trees trained with sea-only controls, few fake ships (held-out control exam 0.882)",0.78826702
+2026-11-08,lgb_v8_tiled_phys.csv,"lgb_v8_tiled_phys: v8 trees, all 10 sites tiled at breaks + shallow-water pass physics on 30-70% of clips",0.805583201
+2026-11-21,const_zero.csv,"const_zero: all zeros, scale probe",0.753867825
+2026-11-21,const_015.csv,"const_015: all 0.15, scale probe",0.790101697

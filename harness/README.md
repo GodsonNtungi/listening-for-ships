@@ -1,0 +1,24 @@
+# How the experiments were run
+
+The modelling in this repo was done by an AI coding agent (Claude Code) working in the project folder, with me setting the goals, the gates and the checks, and reading every result before anything was submitted.
+
+## The loop
+
+1. **Propose.** The agent writes a hypothesis into `research_log.md`, with the test that would prove it wrong.
+2. **Train.** Candidate models train on synthetic mixes (ships layered over real sea recordings). `run_parallel.sh` runs two training jobs at once; `mem_watch.sh` logs memory every minute and kills the biggest job if the machine runs short.
+3. **Grade locally.** `src/score_local.py` and `src/examtest.py` score each candidate on a local exam before it can go anywhere.
+4. **Gate.** A candidate is submitted only if the local grader predicts it beats the best so far. The prediction is written next to each submission in `submission_log.csv`, so the grader itself is checked against the real leaderboard.
+5. **Record.** Every hypothesis, result and dead end goes into `research_log.md`, including the ones that failed.
+
+## The problem the loop could not see
+
+The first grader was built from the same mix recipes as the training data. A model trained on those recipes looked excellent locally (predicted 0.856) and scored 0.786 on the leaderboard. The agent only ever sees the grader, so it had no way to notice.
+
+The fix was to calibrate the grader against reality: keep only the mix recipes whose results reproduce past leaderboard scores, and hold them out of training. After that the grader predicted the next submissions within about 0.01 (0.7997 predicted vs 0.8109 actual; 0.8006 vs 0.8044), and the best score rose from 0.786 to 0.811. See `submission_log.csv`.
+
+## Files
+
+- `mem_watch.sh`: memory watchdog for parallel training.
+- `run_parallel.sh`: launches parallel training variants and marks when they finish.
+- `submission_log.csv`: every leaderboard submission, what changed, and (from 25 Oct) the local grader's prediction.
+- `research_log.md`: the agent's research log, hypotheses and verdicts, failures included.
