@@ -20,9 +20,20 @@ The fix was to calibrate the grader against reality: keep only the mix recipes w
 
 Later work in `research_log.md` showed that the leaderboard mostly rewarded getting the overall level of the guesses right: a constant guess of 0.15 scored 0.790, and the best model's correlation with the truth was only about 0.43. So part of the jump to 0.811 came from a better overall level, not only from the fixed grader, and none of the later ideas beat 0.811. The log keeps those failed ideas and the rule they led to: a new exam must predict a new model's score before it may steer a submission.
 
+## The experiment subagents
+
+`agents/` holds the three Claude Code subagents I use for autonomous experiment loops:
+
+- `ml-researcher.md`: changes one to three settings per run, keeps a change only if cross-validated score beats the best, and logs every run.
+- `experiment-validator.md`: re-runs promising changes on extra seeds, rejects gains that move less than the noise, and checks for leakage.
+- `research-analyst.md`: reads the run log and rewrites the list of next directions, including a "do not re-test" list.
+
+They share state through `research_directions.md` and a run log. I wrote them for tabular competitions (one loop ran 48 experiments and kept 7, rejecting a relabelling trick and a leaked feature); this ship-noise project used the same discipline through a single agent and the grader above.
+
 ## Files
 
 - `mem_watch.sh`: memory watchdog for parallel training.
 - `run_parallel.sh`: launches parallel training variants and marks when they finish.
 - `submission_log.csv`: every leaderboard submission, what changed, and (from 25 Oct) the local grader's prediction.
 - `research_log.md`: the agent's research log, hypotheses and verdicts, failures included.
+- `agents/`: the three experiment subagent definitions.
