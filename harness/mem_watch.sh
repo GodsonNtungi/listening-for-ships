@@ -1,4 +1,4 @@
-# ponytail: logs memory each minute; kills the biggest trainer if the Mac runs short or one process balloons past 8 GB
+# Logs memory each minute; kills the biggest trainer if free memory drops below 10% or one process passes 9 GB
 cd "$(dirname "$0")/.."
 while [ ! -f logs/net_big.done ]; do
   free=$(memory_pressure -Q | awk -F': ' '/percentage/{print $2+0}')
